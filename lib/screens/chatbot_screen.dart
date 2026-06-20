@@ -10,14 +10,12 @@ class ChatbotScreen extends StatefulWidget {
 }
 
 class _ChatbotScreenState extends State<ChatbotScreen> {
-
   final TextEditingController controller = TextEditingController();
 
   List<Map<String, String>> messages = [];
 
   Future<void> sendMessage(String text) async {
-
-    if(text.isEmpty) return;
+    if (text.isEmpty) return;
 
     setState(() {
       messages.add({"user": text});
@@ -38,22 +36,17 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
-
       appBar: AppBar(
         title: const Text("सहायता चैटबॉट"),
         backgroundColor: Colors.brown,
       ),
-
       body: Column(
         children: [
-
           Expanded(
             child: ListView.builder(
               itemCount: messages.length,
               itemBuilder: (context, index) {
-
                 final msg = messages[index];
 
                 if (msg.containsKey("user")) {
@@ -89,12 +82,10 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
               },
             ),
           ),
-
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10),
             child: Row(
               children: [
-
                 Expanded(
                   child: TextField(
                     controller: controller,
@@ -103,7 +94,6 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
                     ),
                   ),
                 ),
-
                 IconButton(
                   icon: const Icon(Icons.send),
                   onPressed: () {
@@ -111,11 +101,9 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
                     controller.clear();
                   },
                 )
-
               ],
             ),
           )
-
         ],
       ),
     );
